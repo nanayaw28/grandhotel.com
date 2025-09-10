@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RideConnect - Platform Demo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4a6cf7;
+            --secondary: #6c757d;
+            --dark: #212529;
+            --light: #f8f9fa;
+            --success: #198754;
+            --border: #dee2e6;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f4f7fe;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        .nav-links li a {
+            text-decoration: none;
+            color: var(--dark);
+            padding: 10px 20px;
+            font-weight: 500;
+            display: block;
+            transition: color 0.3s;
+        }
+        .nav-links li a:hover, .nav-links li a.active {
+            color: var(--primary);
+        }
+
+        /* Page Sections (simulating different pages) */
+        .page-section {
+            display: none;
+            padding: 40px 0;
+            animation: fadeIn 0.5s ease;
+        }
+        .page-section.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hero / Home Section */
+        .hero {
+            background: linear-gradient(135deg, #4a6cf7 0%, #2f4fdf 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            border-radius: 0 0 20px 20px;
+            margin-bottom: 40px;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        /* Cards & Forms */
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        .card-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--border);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+        .btn:hover {
+            background: #3a5ad9;
+        }
+        .btn-block {
+            display: block;
+            width: 100%;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+        .modal-content {
+            background-color: #fefefe;
+            margin: 5% auto;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            animation: modalopen 0.4s;
+            position: relative;
+        }
+        @keyframes modalopen {
+            from {opacity: 0; transform: translateY(-60px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+        .close-btn {
+            color: #aaa;
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Dashboard & Analytics Mockups */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        .chart-placeholder {
+            background: #e9ecef;
+            height: 250px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            color: var(--secondary);
+            font-weight: 500;
+        }
+        .ride-history {
+            list-style: none;
+        }
+        .ride-history li {
+            padding: 15px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .badge-success {
+            background-color: #d1e7dd;
+            color: var(--success);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">RideConnect</a>
+                <ul class="nav-links">
+                    <li><a href="#" class="nav-link active" data-target="home">Home</a></li>
+                    <li><a href="#" class="nav-link" data-target="booking">Web Booking</a></li>
+                    <li><a href="#" class="nav-link" data-target="scheduled">Scheduled</a></li>
+                    <li><a href="#" class="nav-link" data-target="corporate">Corporate</a></li>
+                    <li><a href="#" class="nav-link" data-target="analytics">Analytics</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Home Page (Hotel Website) -->
+        <section id="home" class="page-section active">
+            <div class="hero">
+                <h1>The Grand Hotel</h1>
+                <p>Experience luxury and comfort at our world-class hotel. Book your stay and your rides with us.</p>
+                <button id="bookRideBtn" class="btn">Book a Ride Now</button>
+            </div>
+
+            <div class="card">
+                <h2>Welcome to Our Hotel</h2>
+                <p>We partner with RideConnect to offer seamless transportation services to all our guests. Book a ride to anywhere in the city directly from our website.</p>
+            </div>
+        </section>
+
+        <!-- Web Booking Portal -->
+        <section id="booking" class="page-section">
+            <div class="card">
+                <h2 class="card-title"><i class="fas fa-car"></i> Book a Ride</h2>
+                <form id="bookingForm">
+                    <div class="form-group">
+                        <label for="pickup">Pickup Location</label>
+                        <input type="text" id="pickup" value="The Grand Hotel" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="destination">Destination</label>
+                        <input type="text" id="destination" required placeholder="Enter destination address">
+                    </div>
+                    <div class="form-group">
+                        <label for="serviceType">Car Type</label>
+                        <select id="serviceType" required>
+                            <option value="">Select a car</option>
+                            <option value="standard">Standard (4-seater)</option>
+                            <option value="premium">Premium (Luxury Sedan)</option>
+                            <option value="suv">SUV (6-seater)</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-block">Confirm & Book Now</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Scheduled & Group Bookings -->
+        <section id="scheduled" class="page-section">
+            <div class="card">
+                <h2 class="card-title"><i class="far fa-calendar-alt"></i> Schedule a Future Ride or Group Booking</h2>
+                <form id="scheduledForm">
+                    <div class="form-group">
+                        <label for="scheduled-pickup">Pickup Location</label>
+                        <input type="text" id="scheduled-pickup" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="scheduled-destination">Destination</label>
+                        <input type="text" id="scheduled-destination" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="datetime">Pickup Date & Time</label>
+                        <input type="datetime-local" id="datetime" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="passengers">Number of Passengers (for group booking)</label>
+                        <input type="number" id="passengers" value="1" min="1" max="10">
+                    </div>
+                    <div class="form-group">
+                        <label for="notes">Special Instructions</label>
+                        <textarea id="notes" rows="3" placeholder="e.g., Flight number, need child seat, etc."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-block">Schedule Ride</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Corporate Dashboard -->
+    
+<section id="corporate" class="page-section">
+    <h2 class="card-title"><i class="fas fa-building"></i> Corporate Dashboard</h2>
+    <p>Welcome, ABC Enterprises. Manage your company's travel and expenses.</p>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-number">$1,248</div>
+            <div>Spent This Month</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">47</div>
+            <div>Rides This Month</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">3</div>
+            <div>Active Employees</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Quick Actions</h3>
+        <div style="display: flex; gap: 15px; margin-top: 20px; flex-wrap: wrap;">
+            <!-- Changed buttons to have IDs for JavaScript to find -->
+            <button id="bookForEmployeeBtn" class="btn"><i class="fas fa-user-plus"></i> Book for Employee</button>
+            <button id="downloadInvoiceBtn" class="btn"><i class="fas fa-file-download"></i> Download Invoice</button>
+            <button id="manageEmployeesBtn" class="btn"><i class="fas fa-users-cog"></i> Manage Employees</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Recent Ride History</h3>
+        <ul class="ride-history">
+            <li>
+                <div>
+                    <div><strong>John Doe</strong> - Office to Client Site</div>
+                    <div>Oct 26, 2023 - 09:30 AM</div>
+                </div>
+                <span class="badge badge-success">Completed</span>
+            </li>
+            <li>
+                <div>
+                    <div><strong>Jane Smith</strong> - Airport to Office</div>
+                    <div>Oct 25, 2023 - 04:15 PM</div>
+                </div>
+                <span class="badge badge-success">Completed</span>
+            </li>
+            <li>
+                <div>
+                    <div><strong>Robert Brown</strong> - Hotel to Airport</div>
+                    <div>Oct 25, 2023 - 06:00 AM</div>
+                </div>
+                <span class="badge badge-success">Completed</span>
+            </li>
+        </ul>
+    </div>
+
+    
+
+    <!-- Modal for Booking for an Employee -->
+    <div id="employeeBookingModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" data-close="employeeBookingModal">&times;</span>
+            <div class="card" style="box-shadow: none; margin: 0;">
+                <h2 class="card-title"><i class="fas fa-user-plus"></i> Book a Ride for an Employee</h2>
+                <form id="employeeBookingForm">
+                    <div class="form-group">
+                        <label for="employeeName">Select Employee</label>
+                        <select id="employeeName" required>
+                            <option value="">Choose an employee...</option>
+                            <option value="john.doe@abc.com">John Doe</option>
+                            <option value="jane.smith@abc.com">Jane Smith</option>
+                            <option value="robert.brown@abc.com">Robert Brown</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="emp-pickup">Pickup Location</label>
+                        <input type="text" id="emp-pickup" required value="ABC Enterprises HQ">
+                    </div>
+                    <div class="form-group">
+                        <label for="emp-destination">Destination</label>
+                        <input type="text" id="emp-destination" required placeholder="Enter destination address">
+                    </div>
+                    <div class="form-group">
+                        <label for="emp-datetime">Pickup Date & Time</label>
+                        <input type="datetime-local" id="emp-datetime" required>
+                    </div>
+                    <button type="submit" class="btn btn-block">Confirm Booking</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Managing Employees -->
+    <div id="manageEmployeesModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" data-close="manageEmployeesModal">&times;</span>
+            <div class="card" style="box-shadow: none; margin: 0;">
+                <h2 class="card-title"><i class="fas fa-users-cog"></i> Manage Employees</h2>
+                <p>Add or remove employees from the corporate account.</p>
+                <ul class="ride-history">
+                    <li>
+                        <div>
+                            <div><strong>John Doe</strong></div>
+                            <div>john.doe@abc.com</div>
+                        </div>
+                        <button class="btn" style="padding: 5px 10px; font-size: 0.8rem;" onclick="alert('Demo: This would open an edit form for John Doe.')">Edit</button>
+                    </li>
+                    <li>
+                        <div>
+                            <div><strong>Jane Smith</strong></div>
+                            <div>jane.smith@abc.com</div>
+                        </div>
+                        <button class="btn" style="padding: 5px 10px; font-size: 0.8rem;" onclick="alert('Demo: This would open an edit form for Jane Smith.')">Edit</button>
+                    </li>
+                    <li>
+                        <div>
+                            <div><strong>Robert Brown</strong></div>
+                            <div>robert.brown@abc.com</div>
+                        </div>
+                        <button class="btn" style="padding: 5px 10px; font-size: 0.8rem;" onclick="alert('Demo: This would open an edit form for Robert Brown.')">Edit</button>
+                    </li>
+                </ul>
+                <br>
+                <button class="btn btn-block" onclick="alert('Demo: This would open a form to invite a new employee.')"><i class="fas fa-plus"></i> Add New Employee</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- A simple div for a download success message -->
+    <div id="downloadToast" style="display: none; position: fixed; bottom: 20px; right: 20px; background: var(--success); color: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">
+        <i class="fas fa-check-circle"></i> Invoice downloaded successfully! (demo)
+    </div>
+</section>
+
+        <!-- Analytics -->
+        <section id="analytics" class="page-section">
+            <h2 class="card-title"><i class="fas fa-chart-line"></i> Usage Analytics & Insights</h2>
+            <p>Data overview for The Grand Hotel partnership.</p>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">328</div>
+                    <div>Total Rides Booked</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">$8,451</div>
+                    <div>Total Revenue</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">4.8/5</div>
+                    <div>Average Rating</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Rides Per Month</h3>
+                <div class="chart-placeholder">
+                    [ Bar Chart: Showing increasing rides from 70 to 110 over 6 months ]
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Popular Destinations</h3>
+                <div class="chart-placeholder">
+                    [ Pie Chart: Airport (45%), City Center (30%), Business District (25%) ]
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Peak Booking Times</h3>
+                <div class="chart-placeholder">
+                    [ Line Chart: Peaks at 8 AM and 5 PM ]
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- The Modal for the Homepage booking button -->
+    <div id="rideModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div class="card" style="box-shadow: none; margin: 0;">
+                <h2 class="card-title">Book a Ride from The Grand Hotel</h2>
+                <p>Enter your details to get a ride with our partner.</p>
+                <form id="modalRideForm">
+                    <div class="form-group">
+                        <label for="modal-destination">Destination:</label>
+                        <input type="text" id="modal-destination" required placeholder="Enter destination address">
+                    </div>
+                    <div class="form-group">
+                        <label for="modal-service">Car Type:</label>
+                        <select id="modal-service" required>
+                            <option value="">Select a car</option>
+                            <option value="standard">Standard</option>
+                            <option value="premium">Premium</option>
+                            <option value="suv">SUV</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-block">Confirm Booking</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>© 2023 RideConnect. This is a interactive concept demo.</p>
+            <p>All key features (Web Booking, Scheduling, Corporate Dashboard, Analytics) are visually demonstrated.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation between pages
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('data-target');
+
+                // Update active nav link
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+
+                // Show the target section, hide others
+                document.querySelectorAll('.page-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                document.getElementById(targetId).classList.add('active');
+            });
+        });
+
+        // Modal functionality for the homepage
+        const modal = document.getElementById("rideModal");
+        const bookBtn = document.getElementById("bookRideBtn");
+        const closeBtn = document.querySelector(".close-btn");
+
+        bookBtn.onclick = () => modal.style.display = "block";
+        closeBtn.onclick = () => modal.style.display = "none";
+        window.onclick = (e) => { if (e.target == modal) modal.style.display = "none"; }
+
+        // Form submissions (just show an alert for demo)
+        document.querySelectorAll('form').forEach(form => {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert("Demo: In a real application, this data would be sent to the RideConnect server and processed (e.g., sent to the ride-hailing company's API, stored in a database, etc.).");
+                this.reset();
+                if (form.id === 'modalRideForm') modal.style.display = "none";
+            });
+        });
+
+        // === NEW CODE FOR CORPORATE FUNCTIONALITY ===
+
+// 1. Book for Employee Button
+document.getElementById('bookForEmployeeBtn').addEventListener('click', function() {
+    document.getElementById('employeeBookingModal').style.display = 'block';
+});
+
+// 2. Download Invoice Button
+document.getElementById('downloadInvoiceBtn').addEventListener('click', function() {
+    // Simulate a download
+    const toast = document.getElementById('downloadToast');
+    toast.style.display = 'block';
+    // Hide the message after 3 seconds
+    setTimeout(() => { toast.style.display = 'none'; }, 3000);
+});
+
+// 3. Manage Employees Button
+document.getElementById('manageEmployeesBtn').addEventListener('click', function() {
+    document.getElementById('manageEmployeesModal').style.display = 'block';
+});
+
+// 4. Make the new close buttons in the modals work
+document.querySelectorAll('.close-btn[data-close]').forEach(btn => {
+    btn.addEventListener('click', function() {
+        const modalToClose = this.getAttribute('data-close');
+        document.getElementById(modalToClose).style.display = 'none';
+    });
+});
+
+
+   </script>
+</body>
+</html>
